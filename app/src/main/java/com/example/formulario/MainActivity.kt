@@ -1,4 +1,4 @@
-package com.example.formulario
+package com.example.formulario // Deja tu package original
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -7,11 +7,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import com.example.formulario.ui.theme.FormularioTheme
+// Asegúrate de importar tu InputPreview
+import com.example.formulario.ui.theme.InputPreview
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,28 +19,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             FormularioTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+
+                    // ¡AQUÍ ESTÁ LA MAGIA! 🪄
+                    // Borramos el Greeting y ponemos tu formulario
+                    InputPreview()
+
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    FormularioTheme {
-        Greeting("Android")
     }
 }

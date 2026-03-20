@@ -1,21 +1,21 @@
-package com.example.formulario.ui
+package com.example.formulario.ui // Asegúrate de que este sea tu package correcto
 
+import android.content.Context
 import androidx.annotation.StringRes
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
 
-sealed interface UIText {
-    data class CadenaDinamica(val cadena: String) : UIText
-    class RecursoCadena(
-        @StringRes val id: Int,
-        vararg val argumentos: Any
-    ): UIText
+sealed class UIText {
 
-    @Composable
-    fun asString(): String{
-        return when(this){
-            is CadenaDinamica -> cadena
-            is RecursoCadena -> stringResource(id, *argumentos)
+    // Tu clase en español
+    data class CadenaDinamica(val value: String) : UIText()
+
+    // Tu clase para los R.string
+    class RecursoCadena(@param:StringRes val resId: Int, vararg val args: Any) : UIText()
+
+    // La función que extrae el texto (sin @Composable)
+    fun asString(context: Context): String {
+        return when (this) {
+            is CadenaDinamica -> value
+            is RecursoCadena -> context.getString(resId, *args)
         }
     }
 }
